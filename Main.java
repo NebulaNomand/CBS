@@ -1,0 +1,121 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+        boolean infiniteLoop = true;
+        double[] accountBalance = new double[1000]; //this array will contain the account balance
+        String[] accountName = new String[1000]; //this array will contain the account holder's name
+        int option, size = 100;//size will be the first account you want to begin from
+
+        //infinite loop to keep our program running until we wish to end it.
+        while (infiniteLoop) {
+
+            System.out.println("Welcome to Onimi's Banking Services");
+            System.out.println("Banking Menu: ");
+            System.out.println("1-> Add Customer");
+            System.out.println("2-> Change Customer Name");
+            System.out.println("3-> Check Account Balance");
+            System.out.println("4-> Update Account Balance");
+            System.out.println("5-> Summary of All Accounts");
+            System.out.println("6-> Quit");
+
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter your option to proceed ahead: ");
+
+            option = sc.nextInt();
+
+            if (option == 1) {
+
+                System.out.println("\nAdd Customer Menu->");
+
+                sc.nextLine();
+                System.out.print("\nEnter Customer Name: ");
+                String name = sc.nextLine();
+                accountName[size] = name;
+
+                System.out.print("Enter Opening Balance Amount: ");
+                double amt = sc.nextDouble();
+                accountBalance[size] = amt;
+
+                System.out.println("Account created successfully.");
+                System.out.println("Account Number: " + size);
+                System.out.println("Account Name: " + accountName[size]);
+                System.out.println("Account Balance: " + accountBalance[size] + " GBP");
+
+                size++;
+
+            } else if (option == 2) {
+
+                System.out.println("\nChange Customer Name Menu");
+                System.out.print("Enter your Account Number: ");
+
+                int accountIndex = sc.nextInt();
+                sc.nextLine();
+
+                if (accountIndex > size) {
+                    System.out.println("Account does not exist.");
+                } else {
+                    String temp = accountName[accountIndex];
+                    System.out.print("Enter the new name: ");
+                    String name = sc.nextLine();
+                    accountName[accountIndex] = name;
+
+                    System.out.println("Name updated from " + temp + " to " + name);
+                }
+
+            } else if (option == 3) {
+
+                System.out.println("\nCheck Account Balance Menu");
+                System.out.print("Enter your Account Number: ");
+
+                int accountIndex = sc.nextInt();
+
+                if (accountIndex > size) {
+                    System.out.println("Account does not exist.");
+                } else {
+                    System.out.println(accountName[accountIndex] +
+                    " your balance is " + accountBalance[accountIndex] + " GBP");
+                }
+
+            } else if (option == 4) {
+
+                System.out.println("\nUpdate Account Balance Menu");
+                System.out.print("Enter your Account Number: ");
+
+                int accountIndex = sc.nextInt();
+
+                if (accountIndex > size) {
+                    System.out.println("Account does not exist.");
+                } else {
+                    System.out.print("Enter the amount to be deposited: ");
+                    double amt = sc.nextDouble();
+
+                    accountBalance[accountIndex] += amt;
+
+                    System.out.println("Updated balance: " + accountBalance[accountIndex] + " GBP");
+                }
+
+            } else if (option == 5) {
+
+                System.out.println("Accounts registered\n");
+
+                for (int i = 100; i < size; i++) {
+                    System.out.println("Account Number: " + i +
+                            ", Name: " + accountName[i] +
+                            ", Balance: " + accountBalance[i] + " GBP");
+                }
+
+            } else if (option == 6) {
+
+                System.out.println("Terminating...");
+                infiniteLoop = false;
+
+            } else {
+
+                System.out.println("Invalid input.");
+                System.exit(0);
+            }
+        }
+    }
+}
